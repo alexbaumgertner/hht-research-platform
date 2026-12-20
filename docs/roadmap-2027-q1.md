@@ -25,27 +25,27 @@ knowledge base (publications & trials → claims → drugs & manifestations):
 
 ## 3. Stages
 
-| Stage | Window | Specs / work | Reader-visible outcome |
-| --- | --- | --- | --- |
-| A | Jan 2027 | 008 `clinical-trials` (finish), 015 `study-design`, 016 `manifestations` | "Recruiting now", trial details, manifestation filter |
-| B | Feb 2027 | 017 `drug-tracker`, 018 `research-events`, 019 `evidence-claims`; start curation | Drug pages, status-change entries in issues |
-| C | Mar 2027 | 020 `treatment-pages`; curation; physician review | Treatment landscape pages |
+| Stage | Window   | Specs / work                                                                     | Reader-visible outcome                                |
+| ----- | -------- | -------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| A     | Jan 2027 | 008 `clinical-trials` (finish), 015 `study-design`, 016 `manifestations`         | "Recruiting now", trial details, manifestation filter |
+| B     | Feb 2027 | 017 `drug-tracker`, 018 `research-events`, 019 `evidence-claims`; start curation | Drug pages, status-change entries in issues           |
+| C     | Mar 2027 | 020 `treatment-pages`; curation; physician review                                | Treatment landscape pages                             |
 
 Budget: ~37 evenings (3/week). Release valve: ship 020 with 3 pages (epistaxis, anemia, pulmonary AVM).
 
 ## 4. Spec queue
 
-| # | Slug | Depends on | Est. (ev) |
-| --- | --- | --- | --- |
-| 008 | `clinical-trials` | — | 5 |
-| 015 | `study-design` (reduced 007) | — | 2 |
-| 016 | `manifestations` (absorbs 010) | — | 3 |
-| 017 | `drug-tracker` | 008, 016 | 4 |
-| 018 | `research-events` | 008, 017 | 3 |
-| 019 | `evidence-claims` | 015, 016 | 5 |
-| 020 | `treatment-pages` | 017, 018, 019 | 5 |
-| — | Curation (6 pages, 8–10 drugs) | 017, 019 | 8 |
-| — | Physician review | 020 | 2 |
+| #   | Slug                           | Depends on    | Est. (ev) |
+| --- | ------------------------------ | ------------- | --------- |
+| 008 | `clinical-trials`              | —             | 5         |
+| 015 | `study-design` (reduced 007)   | —             | 2         |
+| 016 | `manifestations` (absorbs 010) | —             | 3         |
+| 017 | `drug-tracker`                 | 008, 016      | 4         |
+| 018 | `research-events`              | 008, 017      | 3         |
+| 019 | `evidence-claims`              | 015, 016      | 5         |
+| 020 | `treatment-pages`              | 017, 018, 019 | 5         |
+| —   | Curation (6 pages, 8–10 drugs) | 017, 019      | 8         |
+| —   | Physician review               | 020           | 2         |
 
 ## 5. Before Stage A starts
 
