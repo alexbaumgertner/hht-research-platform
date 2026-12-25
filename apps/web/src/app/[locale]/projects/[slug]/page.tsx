@@ -10,7 +10,7 @@ import { SubscribeForm } from '@/components/SubscribeForm';
 import { TextLink } from '@/components/TextLink';
 import type { IssueSummaryListItem } from '@/lib/issues';
 import type { Material } from '@/lib/materials';
-import { buildPageMetadata, shareImagePath, toLocale } from '@/lib/metadata';
+import { buildPageMetadata, issuesFeedPath, shareImagePath, toLocale } from '@/lib/metadata';
 import { getPublicSiteUrl } from '@/lib/siteUrl';
 
 type Props = {
@@ -69,6 +69,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: project.name,
     description: t('metaDescription', { projectName: project.name }),
     type: 'website',
+    feedPath: issuesFeedPath(locale, slug),
     image: {
       url: shareImagePath.project(locale, slug),
       alt: t('imageAlt', { projectName: project.name }),
