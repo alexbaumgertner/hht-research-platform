@@ -83,6 +83,27 @@ describe('selectBatch', () => {
     expect(withDated.remainingCount).toBe(1);
   });
 
+  it('never moves the watermark past the run start for future-dated items', () => {
+    const startedAt = '2026-11-10T00:00:00.000Z';
+    const future = ['1', '2', '3', '4', '5'].map((id) => cand(id, `2027-01-0${id}T00:00:00.000Z`));
+
+    const first = selectBatch(future, 2, null, startedAt);
+    expect(first.batch.map(candidateId)).toEqual(['1', '2']);
+    expect(first.watermark).toEqual({ kind: 'startedAt' });
+    expect(first.cursorState?.processedIds).toEqual(['1', '2']);
+
+    // Next run: the adapter drops the remembered ids, and a new normally dated item goes first.
+    const visible = [cand('new', '2026-11-10T06:00:00.000Z'), ...future.slice(2)];
+    const second = selectBatch(visible, 2, first.cursorState, '2026-11-11T00:00:00.000Z');
+    expect(second.batch.map(candidateId)).toEqual(['new', '3']);
+    expect(second.watermark).toEqual({ kind: 'startedAt' });
+    expect(second.cursorState?.processedIds).toEqual(['1', '2', '3']);
+
+    const third = selectBatch(future.slice(3), 2, second.cursorState, '2026-11-12T00:00:00.000Z');
+    expect(third.batch.map(candidateId)).toEqual(['4', '5']);
+    expect(third.cursorState).toBeNull();
+  });
+
   it('cursorKeyToIso handles day and instant keys', () => {
     expect(cursorKeyToIso('2026-11-02')).toBe('2026-11-02T00:00:00.000Z');
     expect(cursorKeyToIso('2026-11-02T10:00:00Z')).toBe('2026-11-02T10:00:00.000Z');

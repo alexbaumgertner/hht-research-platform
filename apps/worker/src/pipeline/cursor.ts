@@ -36,11 +36,15 @@ export function cursorKeyToIso(key: string): string {
  * query-native cursor key ascending, undated ones follow. On overflow the watermark stops at the
  * newest processed key, and ids already handled on that key are remembered so the next run makes
  * progress even when many candidates share one day.
+ *
+ * Feeds can carry future dates. The watermark never passes `startedAt`, or items published until
+ * that future time would be skipped; the future-dated ids already handled are remembered instead.
  */
 export function selectBatch(
   candidates: Candidate[],
   batchSize: number,
   prev?: CursorState | null,
+  startedAt: string = new Date().toISOString(),
 ): BatchSelection {
   const size = Math.max(0, batchSize);
   const done = new Set(prev?.processedIds ?? []);
@@ -77,6 +81,21 @@ export function selectBatch(
     };
   }
   const boundaryKey = datedInBatch[datedInBatch.length - 1]!.cursorKey!;
+  if (cursorKeyToIso(boundaryKey) > startedAt) {
+    const futureIds = datedInBatch
+      .filter((c) => cursorKeyToIso(c.cursorKey!) > startedAt)
+      .map(candidateId)
+      .filter((id): id is string => Boolean(id));
+    return {
+      ...base,
+      watermark: { kind: 'startedAt' },
+      cursorState: {
+        boundaryKey,
+        processedIds: [...new Set([...(prev?.processedIds ?? []), ...futureIds])],
+        overflowRuns,
+      },
+    };
+  }
   const processedIds = new Set(prev?.boundaryKey === boundaryKey ? prev.processedIds : []);
   for (const c of datedInBatch) {
     const id = candidateId(c);

@@ -125,7 +125,7 @@ export async function runProject(
         excludeIds: prevState?.processedIds,
         rssUrl: source.rssUrl || undefined,
       });
-      const selection = selectBatch(fetched, cms.batchSize, prevState);
+      const selection = selectBatch(fetched, cms.batchSize, prevState, startedAt);
       const batch = selection.batch;
       stats.candidates += batch.length;
       let accepted = 0;
