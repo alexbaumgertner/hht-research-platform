@@ -7,7 +7,7 @@ import { Stack, Title } from '@mantine/core';
 import { IssueArchiveList } from '@/components/IssueArchiveList';
 import { TextLink } from '@/components/TextLink';
 import type { IssueSummaryListItem } from '@/lib/issues';
-import { buildPageMetadata, shareImagePath, toLocale } from '@/lib/metadata';
+import { buildPageMetadata, issuesFeedPath, shareImagePath, toLocale } from '@/lib/metadata';
 import { getPublicSiteUrl } from '@/lib/siteUrl';
 
 type Props = {
@@ -60,6 +60,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: tIssue('archiveMetaTitle', { projectName: project.name }),
     description: tProject('metaDescription', { projectName: project.name }),
     type: 'website',
+    feedPath: issuesFeedPath(locale, slug),
     image: {
       url: shareImagePath.project(locale, slug),
       alt: tProject('imageAlt', { projectName: project.name }),

@@ -34,6 +34,11 @@ export const shareImagePath = {
     `/${locale}/projects/${slug}/issues/${issueId}/opengraph-image`,
 };
 
+/** Path of the RSS feed of a project's issues. */
+export function issuesFeedPath(locale: Locale, slug: string): string {
+  return `/${locale}/projects/${slug}/issues/rss.xml`;
+}
+
 export async function buildRootMetadata(locale: Locale): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'Site' });
   const siteName = t('name');
@@ -59,6 +64,8 @@ export type PageMetadataInput = {
   description: string;
   type: 'website' | 'article';
   image: { url: string; alt: string };
+  /** Path of the RSS feed that readers can discover from this page. */
+  feedPath?: string;
 };
 
 export async function buildPageMetadata(input: PageMetadataInput): Promise<Metadata> {
@@ -71,6 +78,7 @@ export async function buildPageMetadata(input: PageMetadataInput): Promise<Metad
     alternates: {
       canonical: url,
       languages: localeAlternates(input.path),
+      ...(input.feedPath ? { types: { 'application/rss+xml': input.feedPath } } : {}),
     },
     openGraph: {
       type: input.type,
