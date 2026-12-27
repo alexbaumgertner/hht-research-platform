@@ -61,7 +61,8 @@
     "visibleCount": "{count, plural, =0 {Materyal yok} one {# materyal} other {# materyal}}",
     "fallbackNote": "İngilizce gösteriliyor",
     "untitledPlaceholder": "Başlıksız materyal",
-    "opensInNewTab": "(yeni sekmede açılır)"
+    "opensInNewTab": "(yeni sekmede açılır)",
+    "recruitingToggle": "Katılımcı aranıyor"
   },
   "Publication": {
     "objective": "Amaç",
@@ -108,7 +109,8 @@
     "imageAlt": "{projectName} için güncelleme önizlemesi",
     "notFound": "Bu güncelleme bulunamadı.",
     "loadError": "Bu güncelleme yüklenemedi. Lütfen yeniden deneyin.",
-    "retry": "Yeniden dene"
+    "retry": "Yeniden dene",
+    "recruitingHeading": "Katılımcı aranıyor"
   },
   "Trust": {
     "disclaimer": "Bu otomatik bir özet, tıbbi tavsiye değildir. Tedavide herhangi bir değişiklik yapmadan önce doktorunuzla konuşun.",
@@ -175,5 +177,24 @@
     "fallbackSentence": "Araştırma haberleri sade bir dille e-posta kutunuzda.",
     "fallbackCommunity": "Topluluk",
     "fallbackSubscribe": "E-postayla abone ol"
+  },
+  "Trial": {
+    "interventions": "Araştırılan",
+    "stageLabel": "Aşama",
+    "eligibility": "Kimler katılabilir",
+    "countries": "Ülkeler",
+    "more": "+{count} daha",
+    "registryLink": "Resmî kayıt sayfasını aç",
+    "ageFrom": "{age} ve üzeri",
+    "ageTo": "en fazla {age}",
+    "stage": {
+      "preclinical": "Laboratuvar veya hayvan çalışması",
+      "earlySafety": "Erken güvenlik çalışması",
+      "effectiveness": "İşe yarayıp yaramadığı araştırılıyor",
+      "confirming": "Etkisi daha büyük bir grupta araştırılıyor",
+      "approved": "Onaylı, araştırılmaya devam ediyor",
+      "observational": "Gözlemsel veya diğer çalışma",
+      "unknown": "Aşama belirtilmemiş"
+    }
   }
 }

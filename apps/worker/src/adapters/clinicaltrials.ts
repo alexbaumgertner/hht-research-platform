@@ -9,6 +9,7 @@ function buildQuery(keywords: string[]): string {
 type DateStruct = { date?: string };
 
 export type Study = {
+  hasResults?: boolean;
   protocolSection?: {
     identificationModule?: {
       nctId?: string;
@@ -22,54 +23,95 @@ export type Study = {
       overallStatus?: string;
       studyFirstPostDateStruct?: DateStruct;
       lastUpdatePostDateStruct?: DateStruct;
+      startDateStruct?: DateStruct;
+      primaryCompletionDateStruct?: DateStruct;
+    };
+    sponsorCollaboratorsModule?: {
+      leadSponsor?: { name?: string };
     };
     designModule?: {
       phases?: string[];
+      enrollmentInfo?: { count?: number };
+    };
+    armsInterventionsModule?: {
+      interventions?: Array<{ type?: string; name?: string }>;
     };
     eligibilityModule?: {
       minimumAge?: string;
       maximumAge?: string;
       sex?: string;
+      healthyVolunteers?: boolean;
+      eligibilityCriteria?: string;
     };
     contactsLocationsModule?: {
       locations?: Array<{
         city?: string;
         country?: string;
         facility?: string;
+        status?: string;
       }>;
     };
   };
 };
 
-const MAX_TRIAL_COUNTRIES = 10;
+const MAX_CRITERIA_CHARS = 8000;
+
+function text(value: string | undefined): string | undefined {
+  return value?.trim() || undefined;
+}
+
+/** Drops undefined values: a field the registry omits stays absent, never defaulted. */
+function compact<T extends object>(value: T): T {
+  return Object.fromEntries(Object.entries(value).filter(([, v]) => v !== undefined)) as T;
+}
 
 export function extractTrialMetadata(study: Study): TrialMetadata | undefined {
   const section = study.protocolSection;
   if (!section) return undefined;
 
-  const overallStatus = section.statusModule?.overallStatus?.trim() || undefined;
+  const status = section.statusModule;
+  const eligibility = section.eligibilityModule;
+  const locations = section.contactsLocationsModule?.locations ?? [];
+
   const phases = (section.designModule?.phases ?? [])
     .map((p) => p.trim())
     .filter((p) => Boolean(p) && p !== 'NA');
   const countries = [
-    ...new Set(
-      (section.contactsLocationsModule?.locations ?? [])
-        .map((loc) => loc.country?.trim())
-        .filter((c): c is string => Boolean(c)),
-    ),
-  ].slice(0, MAX_TRIAL_COUNTRIES);
-  const minimumAge = section.eligibilityModule?.minimumAge?.trim() || undefined;
-  const maximumAge = section.eligibilityModule?.maximumAge?.trim() || undefined;
-  const sex = section.eligibilityModule?.sex?.trim() || undefined;
+    ...new Set(locations.map((loc) => text(loc.country)).filter((c) => c !== undefined)),
+  ];
+  const interventions = (section.armsInterventionsModule?.interventions ?? []).flatMap((item) => {
+    const name = text(item.name);
+    return name ? [compact({ type: text(item.type), name })] : [];
+  });
+  const sites = locations
+    .map((loc) =>
+      compact({
+        country: text(loc.country),
+        city: text(loc.city),
+        facility: text(loc.facility),
+        status: text(loc.status),
+      }),
+    )
+    .filter((site) => Object.keys(site).length > 0);
 
-  const meta: TrialMetadata = {
-    ...(overallStatus ? { overallStatus } : {}),
-    ...(phases.length > 0 ? { phases } : {}),
-    ...(countries.length > 0 ? { countries } : {}),
-    ...(minimumAge ? { minimumAge } : {}),
-    ...(maximumAge ? { maximumAge } : {}),
-    ...(sex ? { sex } : {}),
-  };
+  const meta: TrialMetadata = compact({
+    overallStatus: text(status?.overallStatus),
+    phases: phases.length > 0 ? phases : undefined,
+    countries: countries.length > 0 ? countries : undefined,
+    minimumAge: text(eligibility?.minimumAge),
+    maximumAge: text(eligibility?.maximumAge),
+    sex: text(eligibility?.sex),
+    interventions: interventions.length > 0 ? interventions : undefined,
+    startDate: text(status?.startDateStruct?.date),
+    primaryCompletionDate: text(status?.primaryCompletionDateStruct?.date),
+    enrollmentCount: section.designModule?.enrollmentInfo?.count,
+    sponsor: text(section.sponsorCollaboratorsModule?.leadSponsor?.name),
+    healthyVolunteers: eligibility?.healthyVolunteers,
+    eligibilityCriteria: text(eligibility?.eligibilityCriteria)?.slice(0, MAX_CRITERIA_CHARS),
+    sites: sites.length > 0 ? sites : undefined,
+    hasResults: study.hasResults,
+    registryUpdatedAt: parseRegistryDate(status?.lastUpdatePostDateStruct?.date)?.toISOString(),
+  });
 
   return Object.keys(meta).length > 0 ? meta : undefined;
 }

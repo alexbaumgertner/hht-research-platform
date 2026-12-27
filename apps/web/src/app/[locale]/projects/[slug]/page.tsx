@@ -31,11 +31,11 @@ const fetchProject = cache(async (baseUrl: string, slug: string) => {
   }>;
 });
 
-async function fetchMaterials(baseUrl: string, slug: string, locale: string) {
-  const res = await fetch(
-    `${baseUrl}/api/public/projects/${slug}/materials?locale=${encodeURIComponent(locale)}`,
-    { cache: 'no-store' },
-  );
+async function fetchMaterials(baseUrl: string, slug: string, locale: string, recruiting: boolean) {
+  const params = new URLSearchParams({ locale, ...(recruiting ? { status: 'recruiting' } : {}) });
+  const res = await fetch(`${baseUrl}/api/public/projects/${slug}/materials?${params}`, {
+    cache: 'no-store',
+  });
   if (!res.ok) throw new Error('Failed to load materials');
   return res.json() as Promise<{ docs: Material[] }>;
 }
@@ -82,6 +82,7 @@ export default async function ProjectFeedPage({ params, searchParams }: Props) {
   const { locale, slug } = await params;
   const query = await searchParams;
   const notice = typeof query.notice === 'string' ? query.notice : null;
+  const recruiting = query.recruiting === '1';
   const t = await getTranslations('Project');
   const baseUrl = getPublicSiteUrl();
 
@@ -97,7 +98,7 @@ export default async function ProjectFeedPage({ params, searchParams }: Props) {
     .at(-1);
 
   const [{ docs }, latestIssue] = await Promise.all([
-    fetchMaterials(baseUrl, slug, locale),
+    fetchMaterials(baseUrl, slug, locale, recruiting),
     fetchLatestIssue(baseUrl, slug, locale),
   ]);
 

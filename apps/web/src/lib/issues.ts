@@ -8,7 +8,12 @@ import {
   type IssuePublicationDoc,
   type LoadedIssue,
 } from '@/lib/issueTypes';
-import { toMaterial, type DisplayImportance, type MaterialSourceOrFallback } from '@/lib/materials';
+import {
+  toMaterial,
+  type DisplayImportance,
+  type MaterialSourceOrFallback,
+  type TrialInfo,
+} from '@/lib/materials';
 
 export type IssueTranslationStatus = 'not-needed' | 'ready' | 'pending' | 'failed' | 'unavailable';
 
@@ -32,6 +37,10 @@ export type IssueDetailItem = {
   importance: DisplayImportance;
   date: string | null;
   isTrialRegistration: boolean;
+  /** Registry's current state, not the state when the issue came out. */
+  trial: TrialInfo | null;
+  /** Link to the registry entry; trials only. */
+  registryUrl: string | null;
   sentence: string | null;
 };
 
@@ -147,6 +156,8 @@ function buildIssueItems(
       importance: material.importance,
       date: material.date,
       isTrialRegistration: publication.sourceType === 'clinicaltrials',
+      trial: material.trial ?? null,
+      registryUrl: material.source === 'trials' ? material.url : null,
       sentence: sentences.get(String(publication.id)) ?? null,
     };
   });

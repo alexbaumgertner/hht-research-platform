@@ -61,7 +61,8 @@
     "visibleCount": "{count, plural, =0 {No materials} one {# material} other {# materials}}",
     "fallbackNote": "Shown in English",
     "untitledPlaceholder": "Untitled material",
-    "opensInNewTab": "(opens in a new tab)"
+    "opensInNewTab": "(opens in a new tab)",
+    "recruitingToggle": "Recruiting now"
   },
   "Publication": {
     "objective": "Objective",
@@ -108,7 +109,8 @@
     "imageAlt": "Update preview for {projectName}",
     "notFound": "This issue could not be found.",
     "loadError": "This issue could not be loaded. Please try again.",
-    "retry": "Retry"
+    "retry": "Retry",
+    "recruitingHeading": "Recruiting now"
   },
   "Trust": {
     "disclaimer": "This is an automated overview, not medical advice. Talk to your doctor before changing any treatment.",
@@ -175,5 +177,24 @@
     "fallbackSentence": "Plain-language news about research, in your inbox.",
     "fallbackCommunity": "Community",
     "fallbackSubscribe": "Subscribe by email"
+  },
+  "Trial": {
+    "interventions": "Being tested",
+    "stageLabel": "Stage",
+    "eligibility": "Who can take part",
+    "countries": "Countries",
+    "more": "+{count} more",
+    "registryLink": "Open the official registry entry",
+    "ageFrom": "{age} and older",
+    "ageTo": "up to {age}",
+    "stage": {
+      "preclinical": "Laboratory or animal study",
+      "earlySafety": "Early safety study",
+      "effectiveness": "Tests whether it works",
+      "confirming": "Checks the effect in a larger group",
+      "approved": "Approved, further study",
+      "observational": "Observational or other study",
+      "unknown": "Stage not stated"
+    }
   }
 }

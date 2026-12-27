@@ -1,0 +1,212 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT07743671",
+      "briefTitle": "A Trial to Assess the Efficacy and Safety of Engasertib in Participants With Moderate to Severe Hereditary Hemorrhagic Telangiectasia (HHT)",
+      "officialTitle": "A Phase 3, Randomized, Double-blind, Placebo-Controlled Study to Assess the Efficacy and Safety of Engasertib in Subjects With Moderate to Severe Hereditary Hemorrhagic Telangiectasia (HHT)"
+    },
+    "statusModule": {
+      "overallStatus": "RECRUITING",
+      "startDateStruct": {
+        "date": "2026-11-02",
+        "type": "ACTUAL"
+      },
+      "primaryCompletionDateStruct": {
+        "date": "2028-06",
+        "type": "ESTIMATED"
+      },
+      "studyFirstPostDateStruct": {
+        "date": "2026-08-04",
+        "type": "ACTUAL"
+      },
+      "lastUpdatePostDateStruct": {
+        "date": "2026-12-07",
+        "type": "ACTUAL"
+      }
+    },
+    "sponsorCollaboratorsModule": {
+      "leadSponsor": {
+        "name": "Vaderis Therapeutics AG",
+        "class": "INDUSTRY"
+      }
+    },
+    "descriptionModule": {
+      "briefSummary": "The primary objective of this trial is to assess the efficacy of engasertib 40 mg once daily (QD) in reducing the frequency of epistaxis compared to placebo QD during 28 weeks of double-blind treatment in participants with moderate to severe HHT."
+    },
+    "designModule": {
+      "studyType": "INTERVENTIONAL",
+      "phases": ["PHASE3"],
+      "enrollmentInfo": {
+        "count": 240,
+        "type": "ESTIMATED"
+      }
+    },
+    "armsInterventionsModule": {
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "Engasertib"
+        },
+        {
+          "type": "DRUG",
+          "name": "Placebo"
+        }
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\n1. Participants are ≥18 years of age at the Screening Visit.\n2. Participants have a definite diagnosis of HHT by the Curaçao criteria, defined as spontaneous and recurrent epistaxis and having at least 2 of the following criteria:\n\n   1. Multiple telangiectases at characteristic sites: lips, oral cavity, fingers, or nose;\n   2. Visceral lesions: gastrointestinal telangiectasia and/or pulmonary, hepatic, cerebral, or spinal arteriovenous malformations (AVMs); or\n   3. A first degree relative with HHT according to these criteria.\n3. Participants must have an ESS \\>4 at screening, and, in the judgement of the Investigator, participants are expected to have regular epistaxis that typically lasts for several minutes. This criterion is assessed at screening only and does not require reconfirmation prior to randomization on Day 1.\n4. Participants have anemia OR in the prior 6 months have received a parenteral infusion of at least 250 mg of iron OR in the prior 6 months have received a red cell or whole blood transfusion.\n\nExclusion Criteria:\n\n1. History or current diagnosis of clinically significant electrocardiogram (ECG) abnormalities.\n2. History of significant or uncontrolled skin disorders per Investigator's judgement.\n3. Local ablative (eg, cauterization) or surgical procedures on nasal telangiectases \\<6 weeks before the Screening Visit.\n4. Use of drugs with anti-angiogenic properties, including, but not limited to, bevacizumab, pazopanib, thalidomide, lenalidomide, pomalidomide, tacrolimus, sirolimus, or selective estrogen response modulators (tamoxifen, raloxifene, or bazedoxifene) \\< 6 weeks before the Screening Visit.\n5. Use of oral tranexamic or epsilon-aminocaproic acid unless they are on a stable dose for at least 4 weeks before the Screening Visit, which will need to be continued during the entire duration of the double-blind Treatment Period.",
+      "healthyVolunteers": false,
+      "sex": "ALL",
+      "minimumAge": "18 Years"
+    },
+    "contactsLocationsModule": {
+      "locations": [
+        {
+          "facility": "University of Florida",
+          "status": "RECRUITING",
+          "city": "Gainesville",
+          "country": "United States"
+        },
+        {
+          "facility": "The University of Chicago Medical Center (UCMC)",
+          "status": "RECRUITING",
+          "city": "Chicago",
+          "country": "United States"
+        },
+        {
+          "facility": "Innovative Hematology, Inc.,",
+          "status": "RECRUITING",
+          "city": "Indianapolis",
+          "country": "United States"
+        },
+        {
+          "facility": "Mayo Clinic",
+          "status": "RECRUITING",
+          "city": "Rochester",
+          "country": "United States"
+        },
+        {
+          "facility": "Washington University School of Medicine",
+          "status": "RECRUITING",
+          "city": "St Louis",
+          "country": "United States"
+        },
+        {
+          "facility": "University of Utah Hospital",
+          "status": "RECRUITING",
+          "city": "Salt Lake City",
+          "country": "United States"
+        },
+        {
+          "facility": "Hospital Italiano de Buenos Aires",
+          "status": "RECRUITING",
+          "city": "Buenos Aires",
+          "country": "Argentina"
+        },
+        {
+          "facility": "Cliniques Universitaires Saint-Luc",
+          "status": "RECRUITING",
+          "city": "Brussels",
+          "country": "Belgium"
+        },
+        {
+          "facility": "University Hospital Ghent (UZ Gent)",
+          "status": "RECRUITING",
+          "city": "Ghent",
+          "country": "Belgium"
+        },
+        {
+          "facility": "University Hospitals Leuven (UZ Leuven)",
+          "status": "RECRUITING",
+          "city": "Leuven",
+          "country": "Belgium"
+        },
+        {
+          "facility": "CHU Angers",
+          "status": "RECRUITING",
+          "city": "Angers",
+          "country": "France"
+        },
+        {
+          "facility": "CHU Bordeaux - St-Andre Hospital",
+          "status": "RECRUITING",
+          "city": "Bordeaux",
+          "country": "France"
+        },
+        {
+          "facility": "Universitätsklinikum Essen Klinik für Hals-Nasen-Ohren-Heilkunde, Kopf- und Hals-Chirurgie",
+          "status": "RECRUITING",
+          "city": "Essen",
+          "country": "Germany"
+        },
+        {
+          "facility": "Saarland University-Diagnostic & Interventional Radiology Campus Homburg Building 50.1",
+          "status": "RECRUITING",
+          "city": "Homburg",
+          "country": "Germany"
+        },
+        {
+          "facility": "Debreceni Egyetem Klinikal Központ",
+          "status": "RECRUITING",
+          "city": "Debrecen",
+          "country": "Hungary"
+        },
+        {
+          "facility": "AOU di Bologna IRCCS",
+          "status": "RECRUITING",
+          "city": "Bologna",
+          "country": "Italy"
+        },
+        {
+          "facility": "ASST - Ospedale Maggiore di Crema",
+          "status": "RECRUITING",
+          "city": "Crema",
+          "country": "Italy"
+        },
+        {
+          "facility": "Azienda Ospedaliera di Padova",
+          "status": "RECRUITING",
+          "city": "Padova",
+          "country": "Italy"
+        },
+        {
+          "facility": "Ospedale Cristo Re",
+          "status": "RECRUITING",
+          "city": "Roma",
+          "country": "Italy"
+        },
+        {
+          "facility": "Vilniaus universiteto ligonine Santaros klinikos",
+          "status": "RECRUITING",
+          "city": "Vilnius",
+          "country": "Lithuania"
+        },
+        {
+          "facility": "St. Antonius Ziekenhuis",
+          "status": "RECRUITING",
+          "city": "Utrecht",
+          "country": "Netherlands"
+        },
+        {
+          "facility": "Hospital Universitario Ramon y Cajal",
+          "status": "RECRUITING",
+          "city": "Madrid",
+          "country": "Spain"
+        },
+        {
+          "facility": "Castle Hill Hospital",
+          "status": "RECRUITING",
+          "city": "Cottingham",
+          "country": "United Kingdom"
+        },
+        {
+          "facility": "Clinical Research Centre (CRC)",
+          "status": "RECRUITING",
+          "city": "Dundee",
+          "country": "United Kingdom"
+        }
+      ]
+    }
+  },
+  "hasResults": false
+}

@@ -83,6 +83,7 @@ function mapPublicationDoc(source: object): IssuePublicationDoc {
     publishedOrUpdatedAt: (doc.publishedOrUpdatedAt as string | null | undefined) ?? null,
     originalUrl: doc.originalUrl as string | null | undefined,
     summary: (doc.summary as Summary | null | undefined) ?? null,
+    trialMetadata: (doc.trialMetadata as PublicationForMaterial['trialMetadata']) ?? null,
     monitoredSource: doc.monitoredSource as PublicationForMaterial['monitoredSource'],
     feedPublishedAt: (doc.feedPublishedAt as string | null | undefined) ?? null,
   };

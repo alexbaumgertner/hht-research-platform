@@ -27,7 +27,10 @@ test.describe('public materials feed', () => {
     const titleLink = page.locator('article a[href*="/publications/"]').first();
     await expect(titleLink).toBeVisible();
     await expect(titleLink).not.toHaveAttribute('target', '_blank');
-    await expect(page.locator('article a[target="_blank"]')).toHaveCount(0);
+    // The only outbound links on cards are the registry links of trials (spec 008 US1).
+    await expect(
+      page.locator('article a[target="_blank"]:not([href^="https://clinicaltrials.gov/"])'),
+    ).toHaveCount(0);
     await expect(page.getByText(/opens in a new tab/i)).toHaveCount(0);
   });
 

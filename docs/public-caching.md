@@ -17,6 +17,8 @@ Anonymous reads must not wake the Neon compute on every visit. Two layers, both 
 | `GET /:locale/projects/:slug/issues/rss.xml` | as `issues`     | off (`no-store`) |
 | `GET /api/public/projects/:slug/issues/:id`  | none (writes)   | off (`no-store`) |
 
+The materials route caches `?status=recruiting` separately from the full feed.
+
 Errors and 404s are `no-store`. So are the issue list and issue detail: a hidden or deleted issue
 must 404 at once, and the CDN copy cannot be purged for every variant (locale, limit, query). Not cached: subscribe/confirm/unsubscribe, `/r/*` click redirects,
 admin and Payload APIs, and the page HTML (the issue page counts a page view per visit and reads

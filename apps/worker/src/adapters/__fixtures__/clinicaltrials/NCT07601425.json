@@ -1,0 +1,182 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT07601425",
+      "briefTitle": "Harmony-HHT: ATV-1601 in Participants With Hereditary Hemorrhagic Telangiectasia (HHT)",
+      "officialTitle": "A Randomized, Placebo-Controlled, Double-Blind, Proof-of-Concept Study of ATV-1601 in Participants With Hereditary Hemorrhagic Telangiectasia (HHT)"
+    },
+    "statusModule": {
+      "overallStatus": "RECRUITING",
+      "startDateStruct": {
+        "date": "2026-07-27",
+        "type": "ACTUAL"
+      },
+      "primaryCompletionDateStruct": {
+        "date": "2027-12",
+        "type": "ESTIMATED"
+      },
+      "studyFirstPostDateStruct": {
+        "date": "2026-05-22",
+        "type": "ACTUAL"
+      },
+      "lastUpdatePostDateStruct": {
+        "date": "2026-12-22",
+        "type": "ACTUAL"
+      }
+    },
+    "sponsorCollaboratorsModule": {
+      "leadSponsor": {
+        "name": "Atavistik Bio, Inc",
+        "class": "INDUSTRY"
+      }
+    },
+    "descriptionModule": {
+      "briefSummary": "This is a 2-part study evaluating ATV-1601 in participants with moderate to severe HHT. Part 1 is a randomized, double-blind, placebo-controlled study evaluating 3 dosing regimens of ATV-1601. Patients completing Part 1 may participate in the Part 2 open-label extension to receive ATV-1601."
+    },
+    "designModule": {
+      "studyType": "INTERVENTIONAL",
+      "phases": ["PHASE1", "PHASE2"],
+      "enrollmentInfo": {
+        "count": 100,
+        "type": "ESTIMATED"
+      }
+    },
+    "armsInterventionsModule": {
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "ATV-1601"
+        },
+        {
+          "type": "DRUG",
+          "name": "Placebo"
+        }
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\n* Ability to provide informed consent prior to any study-specific procedures\n* Confirmed diagnosis of hereditary hemorrhagic telangiectasia (HHT) based on Curaçao criteria\n* Moderate to severe HHT with an ESS ≥ 4\n* Anemia at Screening and/or requirement for at least 1 red-cell unit (RUE) in the previous 6 months\n* Adequate hematologic, renal, and hepatic function per protocol-defined laboratory criteria\n* Use highly effective contraception during the study and for a protocol-defined period after last dose\n\nExclusion Criteria:\n\n* Clinically significant abnormalities of glucose metabolism including diagnosed Type 1 or uncontrolled Type 2 diabetes\n* Chronic cardiac disease, or cardiac rhythm abnormalities\n* History of significant cardiovascular, hepatic, renal, or hematologic disease not related to HHT that may confound study results\n* Use of prohibited concomitant medications within a protocol-defined washout period prior to first dose (including strong CYP modulators and certain herbal supplements)\n* Recent (within 6 weeks) major surgery or local ablative procedures, or procedures on nasal telangiectasias\n* Prior AKT inhibitor\n* Pregnant or breastfeeding women\n\nAdditional Criteria for Open-Label Extension:\n\n* Participants must complete the double-blind treatment period (Part 1)",
+      "healthyVolunteers": false,
+      "sex": "ALL",
+      "minimumAge": "18 Years"
+    },
+    "contactsLocationsModule": {
+      "locations": [
+        {
+          "facility": "Arizona Pulmonary Specialists",
+          "status": "RECRUITING",
+          "city": "Phoenix",
+          "country": "United States"
+        },
+        {
+          "facility": "University of California, San Diego",
+          "status": "RECRUITING",
+          "city": "San Diego",
+          "country": "United States"
+        },
+        {
+          "facility": "University of Florida",
+          "status": "RECRUITING",
+          "city": "Gainesville",
+          "country": "United States"
+        },
+        {
+          "facility": "Augusta University Medical Center",
+          "status": "RECRUITING",
+          "city": "Augusta",
+          "country": "United States"
+        },
+        {
+          "facility": "Innovative Hematology",
+          "status": "RECRUITING",
+          "city": "Indianapolis",
+          "country": "United States"
+        },
+        {
+          "facility": "Johns Hopkins University",
+          "status": "RECRUITING",
+          "city": "Baltimore",
+          "country": "United States"
+        },
+        {
+          "facility": "Massachusetts General Hospital",
+          "status": "RECRUITING",
+          "city": "Boston",
+          "country": "United States"
+        },
+        {
+          "facility": "Mayo Clinic",
+          "status": "RECRUITING",
+          "city": "Rochester",
+          "country": "United States"
+        },
+        {
+          "facility": "Washington University in St. Louis",
+          "status": "RECRUITING",
+          "city": "St Louis",
+          "country": "United States"
+        },
+        {
+          "facility": "University of North Carolina",
+          "status": "RECRUITING",
+          "city": "Chapel Hill",
+          "country": "United States"
+        },
+        {
+          "facility": "Oregon Health & Science University (OHSU)",
+          "status": "RECRUITING",
+          "city": "Portland",
+          "country": "United States"
+        },
+        {
+          "facility": "University of Pennsylvania",
+          "status": "RECRUITING",
+          "city": "Philadelphia",
+          "country": "United States"
+        },
+        {
+          "facility": "University of Texas Southwestern",
+          "status": "RECRUITING",
+          "city": "Dallas",
+          "country": "United States"
+        },
+        {
+          "facility": "Texas Children's Hospital",
+          "status": "RECRUITING",
+          "city": "Houston",
+          "country": "United States"
+        },
+        {
+          "facility": "University of Utah Health Sciences Center",
+          "status": "RECRUITING",
+          "city": "Salt Lake City",
+          "country": "United States"
+        },
+        {
+          "facility": "Hospital Italiano de Buenos Aires",
+          "status": "RECRUITING",
+          "city": "Buenos Aires",
+          "country": "Argentina"
+        },
+        {
+          "facility": "Royal Brisbane and Women's Hospital",
+          "status": "RECRUITING",
+          "city": "Brisbane",
+          "country": "Canada"
+        },
+        {
+          "facility": "Unity Health Toronto - St. Michael's Hospital",
+          "status": "RECRUITING",
+          "city": "Toronto",
+          "country": "Canada"
+        },
+        {
+          "facility": "Schneider Children's Hospital of Israel",
+          "status": "RECRUITING",
+          "city": "Petah Tikva",
+          "country": "Israel"
+        }
+      ]
+    }
+  },
+  "hasResults": false
+}

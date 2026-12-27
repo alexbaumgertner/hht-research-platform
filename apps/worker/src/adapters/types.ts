@@ -5,6 +5,10 @@ export type ExternalIds = {
   guid?: string;
 };
 
+export type TrialIntervention = { type?: string; name: string };
+
+export type TrialSite = { country?: string; city?: string; facility?: string; status?: string };
+
 export type TrialMetadata = {
   overallStatus?: string;
   phases?: string[];
@@ -12,6 +16,20 @@ export type TrialMetadata = {
   minimumAge?: string;
   maximumAge?: string;
   sex?: string;
+  /** What is tested, straight from the registry (spec 008 FR-002). */
+  interventions?: TrialIntervention[];
+  /** Registry dates as published: `YYYY-MM` or `YYYY-MM-DD`. */
+  startDate?: string;
+  primaryCompletionDate?: string;
+  enrollmentCount?: number;
+  sponsor?: string;
+  healthyVolunteers?: boolean;
+  /** Raw registry text, capped. Never shown as our own statement. */
+  eligibilityCriteria?: string;
+  sites?: TrialSite[];
+  hasResults?: boolean;
+  /** Last-update day in the registry, ISO timestamp. */
+  registryUpdatedAt?: string;
 };
 
 export type Candidate = {
