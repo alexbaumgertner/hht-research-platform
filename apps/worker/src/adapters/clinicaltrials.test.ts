@@ -38,6 +38,12 @@ describe('studyToCandidate', () => {
       minimumAge: '18 Years',
       maximumAge: '75 Years',
       sex: 'ALL',
+      sites: [
+        { city: 'Boston', country: 'United States' },
+        { city: 'New York', country: 'United States' },
+        { city: 'Berlin', country: 'Germany' },
+      ],
+      registryUpdatedAt: '2026-08-21T00:00:00.000Z',
     });
   });
 
@@ -89,5 +95,72 @@ describe('cursor key (spec 004)', () => {
     });
     expect(firstPostOnly?.publishedOrUpdatedAt).toBeDefined();
     expect(firstPostOnly?.cursorKey).toBeUndefined();
+  });
+});
+
+describe('extended trial metadata (spec 008 FR-001 to FR-003)', () => {
+  const base = { identificationModule: { nctId: 'NCT00000009' } };
+
+  it('extracts interventions, dates, sites, sponsor, enrolment, criteria and hasResults', () => {
+    const meta = extractTrialMetadata({
+      hasResults: false,
+      protocolSection: {
+        ...base,
+        statusModule: {
+          overallStatus: 'RECRUITING',
+          startDateStruct: { date: '2026-08' },
+          primaryCompletionDateStruct: { date: '2028-03-31' },
+          lastUpdatePostDateStruct: { date: '2026-12-01' },
+        },
+        sponsorCollaboratorsModule: { leadSponsor: { name: 'Example Sponsor' } },
+        designModule: { phases: ['PHASE3'], enrollmentInfo: { count: 0 } },
+        armsInterventionsModule: {
+          interventions: [
+            { type: 'DRUG', name: ' Drug A ' },
+            { name: 'Placebo' },
+            { type: 'DEVICE' },
+          ],
+        },
+        eligibilityModule: {
+          healthyVolunteers: false,
+          eligibilityCriteria: `Inclusion ${'x'.repeat(9000)}`,
+        },
+        contactsLocationsModule: {
+          locations: [
+            { facility: 'Clinic', city: 'Paris', country: 'France', status: 'RECRUITING' },
+            {},
+          ],
+        },
+      },
+    });
+
+    expect(meta).toMatchObject({
+      interventions: [{ type: 'DRUG', name: 'Drug A' }, { name: 'Placebo' }],
+      startDate: '2026-08',
+      primaryCompletionDate: '2028-03-31',
+      enrollmentCount: 0,
+      sponsor: 'Example Sponsor',
+      healthyVolunteers: false,
+      sites: [{ facility: 'Clinic', city: 'Paris', country: 'France', status: 'RECRUITING' }],
+      hasResults: false,
+      registryUpdatedAt: '2026-12-01T00:00:00.000Z',
+    });
+    expect(meta?.eligibilityCriteria).toHaveLength(8000);
+  });
+
+  it('keeps every country (no cap of 10)', () => {
+    const locations = Array.from({ length: 14 }, (_, i) => ({ country: `Country ${i}` }));
+    const meta = extractTrialMetadata({
+      protocolSection: { ...base, contactsLocationsModule: { locations } },
+    });
+    expect(meta?.countries).toHaveLength(14);
+  });
+
+  it('omits missing fields instead of defaulting them', () => {
+    expect(
+      extractTrialMetadata({
+        protocolSection: { ...base, statusModule: { overallStatus: 'COMPLETED' } },
+      }),
+    ).toEqual({ overallStatus: 'COMPLETED' });
   });
 });

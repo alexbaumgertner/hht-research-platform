@@ -119,6 +119,34 @@ export const Publications: CollectionConfig = {
         { name: 'minimumAge', type: 'text' },
         { name: 'maximumAge', type: 'text' },
         { name: 'sex', type: 'text' },
+        {
+          name: 'interventions',
+          type: 'array',
+          fields: [
+            { name: 'type', type: 'text' },
+            { name: 'name', type: 'text' },
+          ],
+        },
+        // Registry dates may be a month only (`YYYY-MM`), so they stay text.
+        { name: 'startDate', type: 'text' },
+        { name: 'primaryCompletionDate', type: 'text' },
+        { name: 'enrollmentCount', type: 'number' },
+        { name: 'sponsor', type: 'text' },
+        // No defaults: empty means the registry did not say (or not backfilled yet).
+        { name: 'healthyVolunteers', type: 'checkbox' },
+        { name: 'eligibilityCriteria', type: 'textarea' },
+        {
+          name: 'sites',
+          type: 'array',
+          fields: [
+            { name: 'country', type: 'text' },
+            { name: 'city', type: 'text' },
+            { name: 'facility', type: 'text' },
+            { name: 'status', type: 'text' },
+          ],
+        },
+        { name: 'hasResults', type: 'checkbox' },
+        { name: 'registryUpdatedAt', type: 'date' },
       ],
     },
     {
