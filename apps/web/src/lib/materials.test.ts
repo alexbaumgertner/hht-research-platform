@@ -5,7 +5,12 @@ import {
   collapseImportance,
   extractReferenceIds,
   filterMaterials,
+  feedQuery,
+  formatRegistryAge,
+  isOpenToJoin,
+  normalizeRecruitmentStatus,
   normalizeTrialInfo,
+  OPEN_TO_JOIN_STATUSES,
   pickNonEmptySections,
   placeholderTitle,
   resolveEmptyState,
@@ -398,6 +403,8 @@ describe('toMaterialDetail', () => {
     expect(trial).toEqual({
       recruitmentStatus: 'recruiting',
       phases: ['Phase 2'],
+      stage: 'effectiveness',
+      interventions: [],
       countries: ['United States', 'Germany'],
       minimumAge: '18 Years',
       maximumAge: '75 Years',
@@ -408,5 +415,74 @@ describe('toMaterialDetail', () => {
       pmid: '12345',
       doi: '10.1000/xyz',
     });
+  });
+});
+
+describe('trial facts for patients (spec 008 US1)', () => {
+  it('lists intervention names once and leaves the stage out when there is no phase', () => {
+    expect(
+      normalizeTrialInfo({
+        overallStatus: 'NOT_YET_RECRUITING',
+        interventions: [
+          { type: 'DRUG', name: ' Drug A ' },
+          { type: 'DRUG', name: 'Drug A' },
+          { type: 'OTHER', name: null },
+        ],
+      }),
+    ).toEqual({
+      recruitmentStatus: 'notYetRecruiting',
+      phases: [],
+      interventions: ['Drug A'],
+      countries: [],
+    });
+  });
+
+  it('attaches trial facts to trials only', () => {
+    const trialMetadata = { overallStatus: 'RECRUITING' };
+    expect(
+      toMaterial({ id: 1, sourceType: 'clinicaltrials', trialMetadata }, 'en').trial,
+    ).toMatchObject({ recruitmentStatus: 'recruiting' });
+    expect(toMaterial({ id: 2, sourceType: 'pubmed', trialMetadata }, 'en').trial).toBeNull();
+  });
+
+  it('treats exactly the queried registry statuses as open to join', () => {
+    const all = [
+      'RECRUITING',
+      'ENROLLING_BY_INVITATION',
+      'NOT_YET_RECRUITING',
+      'ACTIVE_NOT_RECRUITING',
+      'COMPLETED',
+      'SUSPENDED',
+      'TERMINATED',
+      'WITHDRAWN',
+      'UNKNOWN',
+    ];
+    expect(all.filter((s) => isOpenToJoin(normalizeRecruitmentStatus(s)))).toEqual([
+      ...OPEN_TO_JOIN_STATUSES,
+    ]);
+    expect(isOpenToJoin(undefined)).toBe(false);
+  });
+
+  it('filters by recruitment in the query itself, before the limit', () => {
+    expect(feedQuery(7, true)).toEqual({
+      where: {
+        and: [
+          { project: { equals: 7 } },
+          { feedPublishedAt: { exists: true } },
+          { sourceType: { equals: 'clinicaltrials' } },
+          { 'trialMetadata.overallStatus': { in: [...OPEN_TO_JOIN_STATUSES] } },
+        ],
+      },
+      sort: '-publishedOrUpdatedAt',
+      limit: 200,
+    });
+    expect(feedQuery(7, false).where.and).toHaveLength(2);
+  });
+
+  it('localises registry ages and keeps unknown formats', () => {
+    expect(formatRegistryAge('18 Years', 'en')).toBe('18 years');
+    expect(formatRegistryAge('18 Years', 'ru')).toBe('18 лет');
+    expect(formatRegistryAge('6 Months', 'de')).toBe('6 Monate');
+    expect(formatRegistryAge('N/A', 'en')).toBe('N/A');
   });
 });

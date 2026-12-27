@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 
 import { SourceBadge } from '@/components/SourceBadge';
 import { TextLink } from '@/components/TextLink';
+import { TrialFacts } from '@/components/TrialFacts';
 import type { Material } from '@/lib/materials';
 
 type Props = {
@@ -74,6 +75,9 @@ export function MaterialCard({ material, locale, slug }: Props) {
           <Text size="sm" c="dimmed" lineClamp={3}>
             {material.summary}
           </Text>
+        ) : null}
+        {material.source === 'trials' ? (
+          <TrialFacts trial={material.trial} registryUrl={material.url} />
         ) : null}
         {material.isFallback ? (
           <Text size="xs" c="dimmed" fs="italic">

@@ -1,5 +1,6 @@
-import type { Importance, Locale, Summary } from '@hht/shared';
-import { sanitizeHttpUrl } from '@hht/shared';
+import type { Importance, Locale, ResearchStage, Summary } from '@hht/shared';
+import { researchStage, sanitizeHttpUrl } from '@hht/shared';
+import type { Where } from 'payload';
 
 /** Reader-facing source categories (five filterable + defensive fallback). */
 export type MaterialSource = 'pubmed' | 'trials' | 'news' | 'guideline' | 'social';
@@ -17,6 +18,10 @@ export type RecruitmentStatus =
 export type TrialInfo = {
   recruitmentStatus?: RecruitmentStatus;
   phases: string[];
+  /** Plain-words stage; absent when the registry gives no phase. */
+  stage?: ResearchStage;
+  /** Names of what is tested, as written in the registry (English). */
+  interventions: string[];
   countries: string[];
   minimumAge?: string;
   maximumAge?: string;
@@ -41,6 +46,7 @@ export type Material = {
   isFallback: boolean;
   studyCategory?: StudyCategory | null;
   recruitmentStatus?: RecruitmentStatus | null;
+  trial?: TrialInfo | null;
 };
 
 export const SUMMARY_SECTION_KEYS = [
@@ -109,6 +115,7 @@ export type PublicationForMaterial = {
     minimumAge?: string | null;
     maximumAge?: string | null;
     sex?: string | null;
+    interventions?: Array<{ type?: string | null; name?: string | null }> | null;
   } | null;
   monitoredSource?:
     | {
@@ -332,6 +339,49 @@ export function normalizeRecruitmentStatus(
   return 'other';
 }
 
+/** Registry statuses behind the "Recruiting now" filter (spec 008 FR-007). */
+export const OPEN_TO_JOIN_STATUSES = [
+  'RECRUITING',
+  'ENROLLING_BY_INVITATION',
+  'NOT_YET_RECRUITING',
+] as const;
+
+/**
+ * Payload query for the public feed. "Recruiting now" is part of the query, not a filter on
+ * its result: a recruiting trial outside the first 200 feed items must still be found.
+ */
+export function feedQuery(projectId: string | number, recruiting: boolean) {
+  const base: Where[] = [{ project: { equals: projectId } }, { feedPublishedAt: { exists: true } }];
+  if (!recruiting) return { where: { and: base }, limit: 200 };
+  return {
+    where: {
+      and: [
+        ...base,
+        { sourceType: { equals: 'clinicaltrials' } },
+        { 'trialMetadata.overallStatus': { in: [...OPEN_TO_JOIN_STATUSES] } },
+      ],
+    },
+    // For trials this date is the registry's last update.
+    sort: '-publishedOrUpdatedAt',
+    limit: 200,
+  };
+}
+
+export function isOpenToJoin(status?: RecruitmentStatus | null): boolean {
+  return status === 'recruiting' || status === 'notYetRecruiting';
+}
+
+/** Registry ages ("18 Years") in the reader's language; unknown formats stay as they are. */
+export function formatRegistryAge(raw: string, locale: string): string {
+  const match = raw.trim().match(/^(\d+)\s+(year|month|week|day|hour|minute)s?$/i);
+  if (!match) return raw.trim();
+  return new Intl.NumberFormat(locale, {
+    style: 'unit',
+    unit: match[2].toLowerCase(),
+    unitDisplay: 'long',
+  }).format(Number(match[1]));
+}
+
 export function normalizeTrialInfo(
   raw?: PublicationForMaterial['trialMetadata'],
 ): TrialInfo | null {
@@ -341,6 +391,10 @@ export function normalizeTrialInfo(
     .map((p) => p?.trim() ?? '')
     .filter((p) => Boolean(p) && p.toUpperCase() !== 'NA')
     .map(normalizePhase);
+  const stage = phases.length > 0 ? researchStage(raw.phases) : undefined;
+  const interventions = [
+    ...new Set((raw.interventions ?? []).map((i) => i?.name?.trim() ?? '').filter(Boolean)),
+  ];
   const countries = (raw.countries ?? []).map((c) => c?.trim() ?? '').filter(Boolean);
   const minimumAge = raw.minimumAge?.trim() || undefined;
   const maximumAge = raw.maximumAge?.trim() || undefined;
@@ -357,6 +411,7 @@ export function normalizeTrialInfo(
   if (
     !recruitmentStatus &&
     phases.length === 0 &&
+    interventions.length === 0 &&
     countries.length === 0 &&
     !minimumAge &&
     !maximumAge &&
@@ -368,6 +423,8 @@ export function normalizeTrialInfo(
   return {
     ...(recruitmentStatus ? { recruitmentStatus } : {}),
     phases,
+    ...(stage ? { stage } : {}),
+    interventions,
     countries,
     ...(minimumAge ? { minimumAge } : {}),
     ...(maximumAge ? { maximumAge } : {}),
@@ -428,6 +485,7 @@ export function toMaterial(
     isFallback: localized.isFallback,
     studyCategory,
     recruitmentStatus,
+    trial: source === 'trials' ? normalizeTrialInfo(publication.trialMetadata) : null,
   };
 }
 

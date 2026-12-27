@@ -61,7 +61,8 @@
     "visibleCount": "{count, plural, =0 {Keine Materialien} one {# Material} other {# Materialien}}",
     "fallbackNote": "Auf Englisch angezeigt",
     "untitledPlaceholder": "Unbenanntes Material",
-    "opensInNewTab": "(öffnet in neuem Tab)"
+    "opensInNewTab": "(öffnet in neuem Tab)",
+    "recruitingToggle": "Teilnehmende gesucht"
   },
   "Publication": {
     "objective": "Ziel",
@@ -108,7 +109,8 @@
     "imageAlt": "Update-Vorschau für {projectName}",
     "notFound": "Dieses Update wurde nicht gefunden.",
     "loadError": "Dieses Update konnte nicht geladen werden. Bitte erneut versuchen.",
-    "retry": "Erneut versuchen"
+    "retry": "Erneut versuchen",
+    "recruitingHeading": "Teilnehmende gesucht"
   },
   "Trust": {
     "disclaimer": "Dies ist eine automatisierte Übersicht, keine medizinische Beratung. Sprechen Sie mit Ihrem Arzt, bevor Sie eine Behandlung ändern.",
@@ -175,5 +177,24 @@
     "fallbackSentence": "Neuigkeiten aus der Forschung in einfacher Sprache, per E-Mail.",
     "fallbackCommunity": "Community",
     "fallbackSubscribe": "Per E-Mail abonnieren"
+  },
+  "Trial": {
+    "interventions": "Untersucht wird",
+    "stageLabel": "Stufe",
+    "eligibility": "Wer teilnehmen kann",
+    "countries": "Länder",
+    "more": "+{count} weitere",
+    "registryLink": "Offiziellen Registereintrag öffnen",
+    "ageFrom": "{age} und älter",
+    "ageTo": "bis {age}",
+    "stage": {
+      "preclinical": "Labor- oder Tierstudie",
+      "earlySafety": "Frühe Sicherheitsstudie",
+      "effectiveness": "Prüft, ob die Behandlung wirkt",
+      "confirming": "Prüft die Wirkung in einer größeren Gruppe",
+      "approved": "Zugelassen, wird weiter untersucht",
+      "observational": "Beobachtungs- oder andere Studie",
+      "unknown": "Stufe nicht angegeben"
+    }
   }
 }

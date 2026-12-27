@@ -211,6 +211,8 @@ async function seed() {
       minimumAge?: string;
       maximumAge?: string;
       sex?: string;
+      interventions?: Array<{ type?: string; name: string }>;
+      hasResults?: boolean;
     };
   }> = [
     {
@@ -241,6 +243,8 @@ async function seed() {
         minimumAge: '18 Years',
         maximumAge: '75 Years',
         sex: 'ALL',
+        interventions: [{ type: 'DRUG', name: 'Seed antiangiogenic drug' }],
+        hasResults: false,
       },
     },
     {
@@ -302,6 +306,7 @@ async function seed() {
       publishedOrUpdatedAt: '2026-08-06T10:00:00.000Z',
       url: 'https://clinicaltrials.gov/study/NCTSEEDNOABS',
       includeAbstract: false,
+      trialMetadata: { overallStatus: 'COMPLETED', phases: ['PHASE1'] },
     },
   ];
 

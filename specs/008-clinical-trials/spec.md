@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-21
 
-**Status**: Draft (owner approval pending)
+**Status**: User Story 1 approved by the owner 2026-12-27; the rest is Draft (owner approval pending)
 
 **Input**: Roadmap 2026 Q4 §6 row 008, finding F13; owner feedback 2026-11-21: ~15 patients read the digest via a VK chat and care most about **research on new drugs and new treatment methods**.
 
@@ -34,6 +34,11 @@ PR #17 (merged 2026-10-31) added patient-facing trial basics. This spec covers *
 
 - Q: Ordering relative to `007-importance-rubric`? → A: This spec goes **first** for Stage 2 because the audience's stated priority is new drugs/treatments and trials; 007 follows in a reduced form (study-type tag only; see PR description). **[OWNER TO CONFIRM]**
 - Q: Is a trial section a new content type or a view over existing publications? → A: A **view and metadata extension** over existing `publications` with `sourceType = clinicaltrials`. No new collection for trials themselves (Constitution II). Status-change events need a small addition to digests (plan §Design D3).
+
+### Session 2026-12-27
+
+- User Story 1 ("Recruiting now") approved for implementation. The status-change events (US3) wait for the ADR of release 2027.1, which moves them from `trial-transitions` to a shared `ResearchEvents` collection.
+- Defaults used in US1 until the owner says otherwise: the proposed Russian wording of Open Question 6 («Идёт набор участников»), and a combined-phase trial is labelled by its earliest phase.
 
 ## User Scenarios & Testing _(mandatory)_
 

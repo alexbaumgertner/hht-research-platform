@@ -9,6 +9,7 @@ import { useCallback, useMemo } from 'react';
 import { HighImportanceSwitch } from '@/components/HighImportanceSwitch';
 import { MaterialCard } from '@/components/MaterialCard';
 import { MaterialSearchInput } from '@/components/MaterialSearchInput';
+import { RecruitingSwitch } from '@/components/RecruitingSwitch';
 import { SourceCategoryFilter } from '@/components/SourceCategoryFilter';
 import {
   filterMaterials,
@@ -43,12 +44,16 @@ export function MaterialsFeed({ materials, locale, slug }: Props) {
   const sources = useMemo(() => parseSources(searchParams.get('sources')), [searchParams]);
   const important = searchParams.get('important') === '1';
 
+  // Applied by the server (the page refetches when it changes), before its item limit.
+  const recruiting = searchParams.get('recruiting') === '1';
+
   const pushState = useCallback(
-    (next: { q: string; sources: MaterialSource[]; important: boolean }) => {
+    (next: { q: string; sources: MaterialSource[]; important: boolean; recruiting: boolean }) => {
       const params = new URLSearchParams();
       if (next.q.trim()) params.set('q', next.q.trim());
       if (next.sources.length > 0) params.set('sources', next.sources.join(','));
       if (next.important) params.set('important', '1');
+      if (next.recruiting) params.set('recruiting', '1');
       const qs = params.toString();
       router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
     },
@@ -60,8 +65,11 @@ export function MaterialsFeed({ materials, locale, slug }: Props) {
     [materials, q, sources, important],
   );
 
-  const emptyState = resolveEmptyState(materials.length, filtered.length);
-  const controlsDisabled = materials.length === 0;
+  const emptyState =
+    recruiting && filtered.length === 0
+      ? 'no-matches'
+      : resolveEmptyState(materials.length, filtered.length);
+  const controlsDisabled = materials.length === 0 && !recruiting;
 
   if (controlsDisabled) {
     return (
@@ -76,15 +84,19 @@ export function MaterialsFeed({ materials, locale, slug }: Props) {
       <Stack gap="sm">
         <MaterialSearchInput
           value={q}
-          onChange={(value) => pushState({ q: value, sources, important })}
+          onChange={(value) => pushState({ q: value, sources, important, recruiting })}
         />
         <SourceCategoryFilter
           value={sources}
-          onChange={(value) => pushState({ q, sources: value, important })}
+          onChange={(value) => pushState({ q, sources: value, important, recruiting })}
         />
         <HighImportanceSwitch
           checked={important}
-          onChange={(value) => pushState({ q, sources, important: value })}
+          onChange={(value) => pushState({ q, sources, important: value, recruiting })}
+        />
+        <RecruitingSwitch
+          checked={recruiting}
+          onChange={(value) => pushState({ q, sources, important, recruiting: value })}
         />
       </Stack>
 
@@ -99,7 +111,7 @@ export function MaterialsFeed({ materials, locale, slug }: Props) {
             variant="light"
             size="xs"
             w="fit-content"
-            onClick={() => pushState({ q: '', sources: [], important: false })}
+            onClick={() => pushState({ q: '', sources: [], important: false, recruiting: false })}
           >
             {t('clearFilters')}
           </Button>

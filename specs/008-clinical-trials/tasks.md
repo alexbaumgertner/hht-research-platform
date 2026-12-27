@@ -12,17 +12,17 @@ Format: `[ID] [P?] [Story] Description`. `[P]` = parallelisable. Tests precede i
 
 ## Phase 2: Release 1a — US1 Recruiting now (P1)
 
-- [ ] T004 [US1] Tests: extended `extractTrialMetadata` on fixtures (interventions, dates, sites, `hasResults`, missing fields) in `apps/worker/src/adapters/clinicaltrials.test.ts`.
-- [ ] T005 [US1] Extend `Study` type and `extractTrialMetadata`; drop the 10-country cap in `apps/worker/src/adapters/clinicaltrials.ts` and `types.ts`.
-- [ ] T006 [US1] Extend `trialMetadata` fields in `apps/web/src/collections/Publications.ts`; `pnpm --filter @hht/web generate:types`; migration per repo rules (ask first).
-- [ ] T007 [P] [US1] `researchStage` pure function + tests in `packages/shared/src/` (`trialStage.ts`, `trialStage.test.ts`).
-- [ ] T008 [US1] Tests: server-side `status=recruiting` in the materials API **including a recruiting trial outside the first 200 feed records**, pagination, and extended `normalizeTrialInfo` (`apps/web/src/lib/materials.test.ts`, API route test).
-- [ ] T009 [US1] Implement the `status=recruiting` query parameter (filter before limit/pagination) in the materials API and extended `TrialInfo` in `apps/web/src/lib/materials.ts`; the feed switch sets the parameter.
-- [ ] T010 [P] [US1] "Recruiting now" switch in `apps/web/src/components/MaterialsFeed.tsx`; trial card fields in `MaterialCard.tsx`.
-- [ ] T011 [US1] "Recruiting now" group in `apps/web/src/components/IssueView.tsx`.
-- [ ] T012 [P] [US1] i18n keys in `apps/web/messages/{en,ru,de,tr,uk}.json`.
-- [ ] T013 [US1] Playwright: filter, group order, 360 px layout in `apps/web/tests/e2e/`.
-- [ ] T014 [US1] Backfill script for existing trials (owner runs it): `apps/worker/src/scripts/backfill-trial-metadata.ts`.
+- [x] T004 [US1] Tests: extended `extractTrialMetadata` on fixtures (interventions, dates, sites, `hasResults`, missing fields) in `apps/worker/src/adapters/clinicaltrials.test.ts`.
+- [x] T005 [US1] Extend `Study` type and `extractTrialMetadata`; drop the 10-country cap in `apps/worker/src/adapters/clinicaltrials.ts` and `types.ts`.
+- [x] T006 [US1] Extend `trialMetadata` fields in `apps/web/src/collections/Publications.ts`; `pnpm --filter @hht/web generate:types`; migration per repo rules (ask first). SQL written and tested locally; **owner action**: run it (`docs/migrations/008-trial-metadata.md`).
+- [x] T007 [P] [US1] `researchStage` pure function + tests in `packages/shared/src/` (`trialStage.ts`, `trialStage.test.ts`).
+- [x] T008 [US1] Tests: server-side `status=recruiting` in the materials API **including a recruiting trial outside the first 200 feed records**, pagination, and extended `normalizeTrialInfo` (`apps/web/src/lib/materials.test.ts`, API route test).
+- [x] T009 [US1] Implement the `status=recruiting` query parameter (filter before limit/pagination) in the materials API and extended `TrialInfo` in `apps/web/src/lib/materials.ts`; the feed switch sets the parameter.
+- [x] T010 [P] [US1] "Recruiting now" switch in `apps/web/src/components/MaterialsFeed.tsx`; trial card fields in `MaterialCard.tsx`.
+- [x] T011 [US1] "Recruiting now" group in `apps/web/src/components/IssueView.tsx`.
+- [x] T012 [P] [US1] i18n keys in `apps/web/messages/{en,ru,de,tr,uk}.json`.
+- [x] T013 [US1] Playwright: filter, group order, 360 px layout in `apps/web/tests/e2e/`.
+- [x] T014 [US1] Backfill script for existing trials (owner runs it): `apps/worker/src/scripts/backfill-trial-metadata.ts`. No new script: `backfill-source-metadata.ts` already re-reads every feed trial through the extended extractor. **Owner action**: run it after deploy.
 
 ## Phase 3: Release 1b — US3 Status transitions (P1)
 
