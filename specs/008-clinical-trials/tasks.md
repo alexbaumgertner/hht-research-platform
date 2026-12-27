@@ -6,8 +6,8 @@ Format: `[ID] [P?] [Story] Description`. `[P]` = parallelisable. Tests precede i
 
 ## Phase 1: Research and decisions
 
-- [ ] T001 Capture API v2 fixtures for 5 HHT trials and confirm field paths in `apps/worker/src/adapters/__fixtures__/clinicaltrials/*.json` (plan R1).
-- [ ] T002 [P] Check what `extractReferenceIds` stores and shows (plan R2); note result in `specs/008-clinical-trials/research.md`.
+- [x] T001 Capture API v2 fixtures for 5 HHT trials and confirm field paths in `apps/worker/src/adapters/__fixtures__/clinicaltrials/*.json` (plan R1).
+- [x] T002 [P] Check what `extractReferenceIds` stores and shows (plan R2); note result in `specs/008-clinical-trials/research.md`.
 - [ ] T003 Owner decisions recorded in spec Clarifications: D3 A/B/C, OQ1–OQ7.
 
 ## Phase 2: Release 1a — US1 Recruiting now (P1)

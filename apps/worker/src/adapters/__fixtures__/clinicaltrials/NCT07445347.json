@@ -1,0 +1,68 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT07445347",
+      "briefTitle": "Efficacy and Tolerance of Treatment With Bevacizumab for Severe Liver Involvement With High Cardiac Output in Hereditary Hemorrhagic Telangiectasia Within the French Hereditary Hemorrhagic Telangiectasia Network",
+      "officialTitle": "Efficacy and Tolerance of Treatment With Bevacizumab for Severe Liver Involvement With High Cardiac Output in Hereditary Hemorrhagic Telangiectasia Within the French Hereditary Hemorrhagic Telangiectasia Network"
+    },
+    "statusModule": {
+      "overallStatus": "ENROLLING_BY_INVITATION",
+      "startDateStruct": {
+        "date": "2025-10-15",
+        "type": "ACTUAL"
+      },
+      "primaryCompletionDateStruct": {
+        "date": "2026-06",
+        "type": "ESTIMATED"
+      },
+      "studyFirstPostDateStruct": {
+        "date": "2026-03-03",
+        "type": "ACTUAL"
+      },
+      "lastUpdatePostDateStruct": {
+        "date": "2026-03-03",
+        "type": "ACTUAL"
+      }
+    },
+    "sponsorCollaboratorsModule": {
+      "leadSponsor": {
+        "name": "Poitiers University Hospital",
+        "class": "OTHER"
+      }
+    },
+    "descriptionModule": {
+      "briefSummary": "High cardiac output secondary to hepatic arteriovenous malformations may be isolated or associated with left heart failure with post-capillary pulmonary hypertension. More rarely, precapillary pulmonary hypertension develops, linked to obstructive pulmonary arterial remodeling, referred to as pulmonary arterial hypertension (PAH), which affects younger patients and is not necessarily associated with hepatic arteriovenous malformation.\n\nBEVACIZUMAB is an anti-VEGF treatment indicated under compassionate use guidelines for hereditary hemorrhagic telangiectasia in cases of symptomatic hepatic arteriovenous malformations, when complicated by isolated high cardiac output or post-capillary pulmonary hypertension, and in cases of refractory chronic bleeding. However, the efficacy of this treatment on pulmonary hypertension related to high cardiac output, isolated or associated with left heart failure, is poorly understood. In addition, this treatment is classified as a \"possible association\" for the development of PAH, according to the 7th World Congress Symposium on Pulmonary Hypertension. Indeed, Hlavaty et al. found, based on pharmacovigilance data and by searching for disproportionate effects using the Bayesian network method, a possible link between the use of BEVACIZUMAB and the development of PAH. This treatment is therefore not recommended in cases of PAH associated with hereditary hemorrhagic telangiectasia.\n\nThe objective of this study is to investigate the efficacy and tolerability of Bevacizumab treatment in hereditary hemorrhagic telangiectasia with cardiac involvement (isolated symptomatic high cardiac output or associated with post-capillary PAH) secondary to severe liver damage, based on the experience of the French hereditary hemorrhagic telangiectasia network since the CIROCO registry was opened in 2009."
+    },
+    "designModule": {
+      "studyType": "OBSERVATIONAL",
+      "enrollmentInfo": {
+        "count": 111,
+        "type": "ESTIMATED"
+      }
+    },
+    "armsInterventionsModule": {
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "Bevacizumab"
+        }
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\n* hereditary hemorrhagic telangiectasia\n* treated with BEVACIZUMAB for severe liver involvement with high cardiac output (symptomatic isolated high cardiac output or associated with post-capillary pulmonary hypertension or combined pulmonary hypertension or any pulmonary hypertension)\n* hemodynamic data (cardiac ultrasound or right heart catheterization) within 12 months prior to the start of Bevacizumab treatment\n* in the French hereditary hemorrhagic telangiectasia network and registered in the CIROCO national hereditary hemorrhagic telangiectasia",
+      "healthyVolunteers": false,
+      "sex": "ALL",
+      "minimumAge": "18 Years"
+    },
+    "contactsLocationsModule": {
+      "locations": [
+        {
+          "facility": "Centre hospitalier universitaire de Poitiers",
+          "city": "Poitiers",
+          "country": "France"
+        }
+      ]
+    }
+  },
+  "hasResults": false
+}
