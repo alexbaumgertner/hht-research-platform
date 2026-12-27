@@ -8,13 +8,14 @@ Anonymous reads must not wake the Neon compute on every visit. Two layers, both 
    issue translations are written without a content hook.
 2. **CDN**: `Cache-Control: public, s-maxage=300, stale-while-revalidate=300`.
 
-| Route                                       | Data cache      | CDN              |
-| ------------------------------------------- | --------------- | ---------------- |
-| `GET /api/public/projects`                  | 1 h             | 5 min            |
-| `GET /api/public/projects/:slug`            | 1 h             | 5 min            |
-| `GET /api/public/projects/:slug/materials`  | 1 h             | 5 min            |
-| `GET /api/public/projects/:slug/issues`     | 1 h (en), 5 min | off (`no-store`) |
-| `GET /api/public/projects/:slug/issues/:id` | none (writes)   | off (`no-store`) |
+| Route                                        | Data cache      | CDN              |
+| -------------------------------------------- | --------------- | ---------------- |
+| `GET /api/public/projects`                   | 1 h             | 5 min            |
+| `GET /api/public/projects/:slug`             | 1 h             | 5 min            |
+| `GET /api/public/projects/:slug/materials`   | 1 h             | 5 min            |
+| `GET /api/public/projects/:slug/issues`      | 1 h (en), 5 min | off (`no-store`) |
+| `GET /:locale/projects/:slug/issues/rss.xml` | as `issues`     | off (`no-store`) |
+| `GET /api/public/projects/:slug/issues/:id`  | none (writes)   | off (`no-store`) |
 
 Errors and 404s are `no-store`. So are the issue list and issue detail: a hidden or deleted issue
 must 404 at once, and the CDN copy cannot be purged for every variant (locale, limit, query). Not cached: subscribe/confirm/unsubscribe, `/r/*` click redirects,
